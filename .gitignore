@@ -1,0 +1,18 @@
+.DS_Store
+Thumbs.db
+
+# Local editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# WordPress/plugin build artifacts
+*.zip
+vendor/
+node_modules/
+
+# Logs and local env
+*.log
+.env
+.env.*
