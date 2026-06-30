@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the WP Agentic Resource Discovery package.
+# This file is distributed under the same license as the Abdessalam AI Agentic Resource Discovery package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Agentic Resource Discovery 2.2.0\n"
+"Project-Id-Version: Abdessalam AI Agentic Resource Discovery 2.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/abdessalamalaoui/WP-Agentic-"
 "Resource-Discovery/issues\n"
-"POT-Creation-Date: 2026-06-30 10:01-0700\n"
+"POT-Creation-Date: 2026-06-30 11:40-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -79,7 +79,7 @@ msgid "Agentic telemetry database cleared successfully."
 msgstr ""
 
 #: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:274
-msgid "Agentic Resource Discovery (ARD)"
+msgid "Abdessalam AI Agentic Resource Discovery (ARD)"
 msgstr ""
 
 #: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:275

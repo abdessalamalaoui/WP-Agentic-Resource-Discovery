@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: WP Agentic Resource Discovery (ARD)
+ * Plugin Name: Abdessalam AI Agentic Resource Discovery (ARD)
  * Plugin URI: https://github.com/abdessalamalaoui/WP-Agentic-Resource-Discovery
  * Description: Dynamically generates your ai-catalog.json routing infrastructure with built-in telemetry logs to monitor incoming AI Agent traffic and searches.
  * Version: 2.2.0
@@ -271,7 +271,7 @@ function wprd_render_catalog_dashboard() {
 
     <div class="wrap wprd-dashboard-wrapper">
         <div class="wprd-header-container">
-            <h1 class="wprd-title"><?php esc_html_e('Agentic Resource Discovery (ARD)', 'abdessalam-ai-agentic-discovery'); ?></h1>
+            <h1 class="wprd-title"><?php esc_html_e('Abdessalam AI Agentic Resource Discovery (ARD)', 'abdessalam-ai-agentic-discovery'); ?></h1>
             <span class="wprd-status-badge"><?php esc_html_e('Telemetry Online', 'abdessalam-ai-agentic-discovery'); ?></span>
         </div>
 

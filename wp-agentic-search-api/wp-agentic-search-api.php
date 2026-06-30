@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: WP Agentic Search API
+ * Plugin Name: Abdessalam AI Agentic Search API
  * Plugin URI: https://github.com/abdessalamalaoui/WP-Agentic-Resource-Discovery
  * Description: Registers an isolated semantic-friendly REST API search endpoint optimized for AI Agents and Agentic Resource Discovery.
  * Version: 1.5.2
@@ -144,7 +144,7 @@ function wpas_render_admin_page() {
     }
     ?>
     <div class="wrap wpas-admin-wrapper">
-        <h1 class="wpas-main-title"><?php esc_html_e('WP Agentic Search API', 'wp-agentic-search-api'); ?></h1>
+        <h1 class="wpas-main-title"><?php esc_html_e('Abdessalam AI Agentic Search API', 'wp-agentic-search-api'); ?></h1>
         <p class="wpas-subtitle"><?php esc_html_e('Bridge the gap between natural language requests and your native WordPress database layer.', 'wp-agentic-search-api'); ?></p>
 
         <div class="wpas-grid-container">

@@ -1,4 +1,4 @@
-=== WP Agentic Resource Discovery (ARD) ===
+=== Abdessalam AI Agentic Resource Discovery (ARD) ===
 Contributors: abdessalamalaoui
 Tags: ai, discovery, search, rest-api, telemetry
 Requires at least: 6.0
@@ -12,7 +12,7 @@ Publishes an agent-facing ai-catalog.json manifest, robots.txt discovery signal,
 
 == Description ==
 
-WP Agentic Resource Discovery (ARD) helps a WordPress site expose structured discovery information for AI agents and automated crawlers.
+Abdessalam AI Agentic Resource Discovery (ARD) helps a WordPress site expose structured discovery information for AI agents and automated crawlers.
 
 The plugin serves a live JSON manifest at:
 
@@ -21,7 +21,7 @@ The plugin serves a live JSON manifest at:
 
 It also adds an `Agentic-Path` declaration to `robots.txt`, adds a discovery link tag to the page header, and records basic telemetry when agents request the manifest or the companion search endpoint.
 
-The default catalog capability points to `/wp-json/agentic/v1/search?query={search_term}`. For a complete search workflow, install and activate the companion WP Agentic Search API plugin.
+The default catalog capability points to `/wp-json/agentic/v1/search?query={search_term}`. For a complete search workflow, install and activate the companion Abdessalam AI Agentic Search API plugin.
 
 == Features ==
 
@@ -36,7 +36,7 @@ The default catalog capability points to `/wp-json/agentic/v1/search?query={sear
 == Installation ==
 
 1. Upload the `abdessalam-ai-agentic-discovery` folder to `/wp-content/plugins/`.
-2. Activate WP Agentic Resource Discovery (ARD) through the Plugins screen in WordPress.
+2. Activate Abdessalam AI Agentic Resource Discovery (ARD) through the Plugins screen in WordPress.
 3. Go to Settings > Agentic Catalog.
 4. Set your Organization / Authority Name.
 5. Review or edit the default capability.

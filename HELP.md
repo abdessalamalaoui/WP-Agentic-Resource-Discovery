@@ -1,10 +1,10 @@
-# WP Agentic Resource Discovery Help Guide
+# Abdessalam AI Agentic Resource Discovery Help Guide
 
 This guide explains how to install, configure, test, and use the two plugins in this repository.
 
 ## What The Plugins Do
 
-### WP Agentic Resource Discovery (ARD)
+### Abdessalam AI Agentic Resource Discovery (ARD)
 
 Folder: `abdessalam-ai-agentic-discovery`
 
@@ -17,7 +17,7 @@ This plugin publishes an AI discovery catalog for your WordPress site. It:
 - Provides an admin screen at Settings > Agentic Catalog.
 - Logs catalog discovery requests and search API requests in a telemetry table.
 
-### WP Agentic Search API
+### Abdessalam AI Agentic Search API
 
 Folder: `wp-agentic-search-api`
 
@@ -34,8 +34,8 @@ This plugin exposes published WordPress content through a simple JSON search end
 
 Install and activate both plugins for the complete workflow:
 
-1. `WP Agentic Search API` creates the searchable endpoint.
-2. `WP Agentic Resource Discovery (ARD)` advertises that endpoint to AI agents through `ai-catalog.json`, `robots.txt`, and page metadata.
+1. `Abdessalam AI Agentic Search API` creates the searchable endpoint.
+2. `Abdessalam AI Agentic Resource Discovery (ARD)` advertises that endpoint to AI agents through `ai-catalog.json`, `robots.txt`, and page metadata.
 
 The ARD plugin can run by itself if you only want to publish custom capabilities, but the default catalog entry points to the Search API endpoint.
 
@@ -46,8 +46,8 @@ The ARD plugin can run by itself if you only want to publish custom capabilities
    - `abdessalam-ai-agentic-discovery`
    - `wp-agentic-search-api`
 3. In WordPress admin, go to Plugins.
-4. Activate `WP Agentic Search API`.
-5. Activate `WP Agentic Resource Discovery (ARD)`.
+4. Activate `Abdessalam AI Agentic Search API`.
+5. Activate `Abdessalam AI Agentic Resource Discovery (ARD)`.
 
 ## Configure The Search API
 
@@ -201,13 +201,13 @@ Expected results:
 
 ### The catalog URL does not load
 
-- Make sure `WP Agentic Resource Discovery (ARD)` is active.
+- Make sure `Abdessalam AI Agentic Resource Discovery (ARD)` is active.
 - Clear any page cache, CDN cache, or security plugin cache.
 - Check whether a server rule blocks `/.well-known/`.
 
 ### The search endpoint returns an empty array
 
-- Make sure `WP Agentic Search API` is active.
+- Make sure `Abdessalam AI Agentic Search API` is active.
 - Go to Settings > Search API (ARD) and select at least one post type.
 - Confirm the selected post type has published content.
 - Try a broader query, such as `test`, `about`, or a word from an existing post title.

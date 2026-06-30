@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the WP Agentic Search API package.
+# This file is distributed under the same license as the Abdessalam AI Agentic Search API package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Agentic Search API 1.5.2\n"
+"Project-Id-Version: Abdessalam AI Agentic Search API 1.5.2\n"
 "Report-Msgid-Bugs-To: https://github.com/abdessalamalaoui/WP-Agentic-"
 "Resource-Discovery/issues\n"
-"POT-Creation-Date: 2026-06-30 10:04-0700\n"
+"POT-Creation-Date: 2026-06-30 11:40-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,7 +27,7 @@ msgid "Configuration successfully updated."
 msgstr ""
 
 #: wp-agentic-search-api/wp-agentic-search-api.php:147
-msgid "WP Agentic Search API"
+msgid "Abdessalam AI Agentic Search API"
 msgstr ""
 
 #: wp-agentic-search-api/wp-agentic-search-api.php:148

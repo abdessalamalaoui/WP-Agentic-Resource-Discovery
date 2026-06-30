@@ -1,4 +1,4 @@
-=== WP Agentic Search API ===
+=== Abdessalam AI Agentic Search API ===
 Contributors: abdessalamalaoui
 Tags: ai, search, rest-api, json, discovery
 Requires at least: 6.0
@@ -12,7 +12,7 @@ Adds a public REST search endpoint for published WordPress content, optimized fo
 
 == Description ==
 
-WP Agentic Search API registers a public JSON search endpoint for selected public post types.
+Abdessalam AI Agentic Search API registers a public JSON search endpoint for selected public post types.
 
 Endpoint:
 
@@ -32,12 +32,12 @@ The plugin also includes an admin screen under Settings > Search API (ARD), wher
 * Admin setting for selecting searchable public post types.
 * JSON responses containing title, permalink, and snippet fields.
 * Ready-to-copy catalog configuration values.
-* Companion workflow for WP Agentic Resource Discovery (ARD).
+* Companion workflow for Abdessalam AI Agentic Resource Discovery (ARD).
 
 == Installation ==
 
 1. Upload the `wp-agentic-search-api` folder to `/wp-content/plugins/`.
-2. Activate WP Agentic Search API through the Plugins screen in WordPress.
+2. Activate Abdessalam AI Agentic Search API through the Plugins screen in WordPress.
 3. Go to Settings > Search API (ARD).
 4. Select the public post types that agents may search.
 5. Click Save Indexing Scheme.
@@ -59,7 +59,7 @@ The endpoint returns up to 10 results per request.
 
 = How do I connect this to the ARD catalog? =
 
-Use the ready-to-copy values shown in Settings > Search API (ARD), or install the companion WP Agentic Resource Discovery plugin, which includes a default search capability.
+Use the ready-to-copy values shown in Settings > Search API (ARD), or install the companion Abdessalam AI Agentic Resource Discovery plugin, which includes a default search capability.
 
 == Screenshots ==
 

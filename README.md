@@ -1,4 +1,4 @@
-# WP Agentic Resource Discovery
+# Abdessalam AI Agentic Resource Discovery
 
 This repository contains two WordPress plugins from Amazing Media that work together to make WordPress content easier for AI agents and crawlers to discover:
 
@@ -9,13 +9,13 @@ For setup, daily use, endpoint examples, and troubleshooting, see [HELP.md](HELP
 
 ## Plugins
 
-### WP Agentic Resource Discovery (ARD)
+### Abdessalam AI Agentic Resource Discovery (ARD)
 
 - Version: 2.2.0
 - Folder: `abdessalam-ai-agentic-discovery`
 - Main file: `abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php`
 
-### WP Agentic Search API
+### Abdessalam AI Agentic Search API
 
 - Version: 1.5.2
 - Folder: `wp-agentic-search-api`
