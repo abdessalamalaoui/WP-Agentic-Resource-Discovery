@@ -1,15 +1,33 @@
 <?php
 /**
  * Plugin Name: WP Agentic Resource Discovery (ARD)
+ * Plugin URI: https://github.com/abdessalamalaoui/WP-Agentic-Resource-Discovery
  * Description: Dynamically generates your ai-catalog.json routing infrastructure with built-in telemetry logs to monitor incoming AI Agent traffic and searches.
  * Version: 2.2.0
  * Author: Amazing Media
- * License: GPL2
+ * License: GPL v2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: abdessalam-ai-agentic-discovery
+ * Domain Path: /languages
+ * Requires at least: 6.0
+ * Requires PHP: 7.4
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
+
+/**
+ * Load plugin translations.
+ */
+function wprd_load_textdomain() {
+    load_plugin_textdomain(
+        'abdessalam-ai-agentic-discovery',
+        false,
+        dirname(plugin_basename(__FILE__)) . '/languages'
+    );
+}
+add_action('plugins_loaded', 'wprd_load_textdomain');
 
 /**
  * Centralized Engine to retrieve Capabilities with hardcoded Search API defaults
@@ -27,10 +45,22 @@ function wprd_get_capabilities_with_defaults() {
 
     return [
         [
-            'name'        => 'Site Content Search API',
+            'name'        => __('Site Content Search API', 'abdessalam-ai-agentic-discovery'),
             'urn'         => 'urn:ai:' . $clean_domain . ':tools:search',
-            'description' => 'Executes a keyword search across the website content database. The AI routing layer must replace the {search_term} placeholder with properly URL-encoded keywords. Endpoint: ' . $base_endpoint_url . '?query={search_term} (Example routing output for poultry queries: query=low-carb+dinner+chicken)',
-            'queries'     => "Search the site for specific topics.\nFind articles about a specific keyword.\nDo you have any content regarding this topic?\nFind a low-carb dinner recipe with chicken from the site."
+            'description' => sprintf(
+                /* translators: %s: Search endpoint URL. */
+                __('Executes a keyword search across the website content database. The AI routing layer must replace the {search_term} placeholder with properly URL-encoded keywords. Endpoint: %s?query={search_term} (Example routing output for poultry queries: query=low-carb+dinner+chicken)', 'abdessalam-ai-agentic-discovery'),
+                $base_endpoint_url
+            ),
+            'queries'     => implode(
+                "\n",
+                [
+                    __('Search the site for specific topics.', 'abdessalam-ai-agentic-discovery'),
+                    __('Find articles about a specific keyword.', 'abdessalam-ai-agentic-discovery'),
+                    __('Do you have any content regarding this topic?', 'abdessalam-ai-agentic-discovery'),
+                    __('Find a low-carb dinner recipe with chicken from the site.', 'abdessalam-ai-agentic-discovery'),
+                ]
+            )
         ]
     ];
 }
@@ -39,10 +69,10 @@ function wprd_get_capabilities_with_defaults() {
  * High-Performance Telemetry Recorder
  */
 function wprd_log_agent_event($type, $meta_data = '') {
-    $ua = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : 'Unknown User-Agent';
+    $ua = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : __('Unknown User-Agent', 'abdessalam-ai-agentic-discovery');
     
     // Parse and normalize specialized AI Crawler Footprints
-    $agent_name = 'Unknown AI / Custom Script';
+    $agent_name = __('Unknown AI / Custom Script', 'abdessalam-ai-agentic-discovery');
     if (stripos($ua, 'GPTBot') !== false) {
         $agent_name = 'OpenAI (GPTBot)';
     } elseif (stripos($ua, 'ChatGPT-User') !== false) {
@@ -70,7 +100,7 @@ function wprd_log_agent_event($type, $meta_data = '') {
         'type'  => $type,
         'agent' => $agent_name,
         'meta'  => sanitize_text_field($meta_data),
-        'ip'    => sanitize_text_field($_SERVER['REMOTE_ADDR'] ?? '')
+        'ip'    => isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : ''
     ];
 
     $logs = get_option('wprd_telemetry_logs', []);
@@ -97,9 +127,16 @@ function wprd_trace_rest_search_agent($result, $server, $request) {
     if (strpos($route, '/agentic/v1/search') !== false) {
         $query = $request->get_param('query');
         if (!empty($query)) {
-            wprd_log_agent_event('API Search Execution', 'Query: ' . $query);
+            wprd_log_agent_event(
+                'API Search Execution',
+                sprintf(
+                    /* translators: %s: Search query. */
+                    __('Query: %s', 'abdessalam-ai-agentic-discovery'),
+                    $query
+                )
+            );
         } else {
-            wprd_log_agent_event('API Search Execution', 'Ping/No Query');
+            wprd_log_agent_event('API Search Execution', __('Ping/No Query', 'abdessalam-ai-agentic-discovery'));
         }
     }
     return $result;
@@ -111,8 +148,8 @@ function wprd_trace_rest_search_agent($result, $server, $request) {
 add_action('admin_menu', 'wprd_register_catalog_menu');
 function wprd_register_catalog_menu() {
     add_options_page(
-        'Agentic Catalog',
-        'Agentic Catalog',
+        __('Agentic Catalog', 'abdessalam-ai-agentic-discovery'),
+        __('Agentic Catalog', 'abdessalam-ai-agentic-discovery'),
         'manage_options',
         'agentic-catalog',
         'wprd_render_catalog_dashboard'
@@ -124,13 +161,13 @@ function wprd_register_catalog_menu() {
  */
 add_action('init', 'wprd_intercept_manifest_request');
 function wprd_intercept_manifest_request() {
-    $request_uri = $_SERVER['REQUEST_URI'];
-    $path = untrailingslashit(parse_url($request_uri, PHP_URL_PATH));
+    $request_uri = isset($_SERVER['REQUEST_URI']) ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+    $path = untrailingslashit(wp_parse_url($request_uri, PHP_URL_PATH));
     
     if ($path === '/.well-known/ai-catalog.json' || $path === '/ai-catalog.json') {
         
         // Log the discovery event
-        wprd_log_agent_event('Manifest Discovery', $_SERVER['REQUEST_URI']);
+        wprd_log_agent_event('Manifest Discovery', $request_uri);
 
         header('Content-Type: application/json; charset=utf-8');
         header('Access-Control-Allow-Origin: *');
@@ -158,7 +195,7 @@ function wprd_intercept_manifest_request() {
             ];
         }
 
-        echo json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        echo wp_json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
         exit;
     }
 }
@@ -193,30 +230,35 @@ function wprd_render_catalog_dashboard() {
 
     // Process Safe Internal Storage Updates
     if (isset($_POST['wprd_save_catalog']) && check_admin_referer('wprd_catalog_action_nonce', 'wprd_nonce')) {
-        update_option('wprd_organization_name', sanitize_text_field($_POST['wprd_organization_name']));
+        $organization_name = isset($_POST['wprd_organization_name']) ? sanitize_text_field(wp_unslash($_POST['wprd_organization_name'])) : '';
+        update_option('wprd_organization_name', $organization_name);
         
-        $posted_caps = isset($_POST['wprd_caps']) ? $_POST['wprd_caps'] : [];
+        $posted_caps = isset($_POST['wprd_caps']) ? wp_unslash($_POST['wprd_caps']) : [];
         $sanitized_caps = [];
 
+        if (!is_array($posted_caps)) {
+            $posted_caps = [];
+        }
+
         foreach ($posted_caps as $cap) {
-            if (!empty($cap['name'])) {
+            if (is_array($cap) && !empty($cap['name'])) {
                 $sanitized_caps[] = [
-                    'name'        => sanitize_text_field($cap['name']),
-                    'urn'         => sanitize_text_field($cap['urn']),
-                    'description' => sanitize_textarea_field($cap['description']),
-                    'queries'     => sanitize_textarea_field($cap['queries']),
+                    'name'        => sanitize_text_field($cap['name'] ?? ''),
+                    'urn'         => sanitize_text_field($cap['urn'] ?? ''),
+                    'description' => sanitize_textarea_field($cap['description'] ?? ''),
+                    'queries'     => sanitize_textarea_field($cap['queries'] ?? ''),
                 ];
             }
         }
         
         update_option('wprd_capabilities', $sanitized_caps);
-        echo '<div class="notice notice-success is-dismissible"><p>Agentic Resource Manifest written and compiled successfully.</p></div>';
+        echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Agentic Resource Manifest written and compiled successfully.', 'abdessalam-ai-agentic-discovery') . '</p></div>';
     }
 
     // Process Log Wiping Engine
     if (isset($_POST['wprd_clear_logs']) && check_admin_referer('wprd_catalog_action_nonce', 'wprd_nonce')) {
         update_option('wprd_telemetry_logs', []);
-        echo '<div class="notice notice-success is-dismissible"><p>Agentic telemetry database cleared successfully.</p></div>';
+        echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Agentic telemetry database cleared successfully.', 'abdessalam-ai-agentic-discovery') . '</p></div>';
     }
 
     $current_org = get_option('wprd_organization_name', get_bloginfo('name'));
@@ -229,23 +271,23 @@ function wprd_render_catalog_dashboard() {
 
     <div class="wrap wprd-dashboard-wrapper">
         <div class="wprd-header-container">
-            <h1 class="wprd-title">Agentic Resource Discovery (ARD)</h1>
-            <span class="wprd-status-badge">● Telemetry Online</span>
+            <h1 class="wprd-title"><?php esc_html_e('Agentic Resource Discovery (ARD)', 'abdessalam-ai-agentic-discovery'); ?></h1>
+            <span class="wprd-status-badge"><?php esc_html_e('Telemetry Online', 'abdessalam-ai-agentic-discovery'); ?></span>
         </div>
 
         <div class="wprd-explainer-card">
             <div class="wprd-explainer-col">
-                <h3>The Shift to AI Search</h3>
-                <p>Search engines are scaling architectures exclusively tailored for AI Agents. Instead of traditional human browsers navigating layouts manually, AI systems scan programmatic directories to securely execute tasks on behalf of users.</p>
-                <h4>What is ARD?</h4>
-                <p>Agentic Resource Discovery is the structured standard protocol used to open-source, discover, and index your APIs, standalone micro-tools, or site endpoints directly to automated web crawlers.</p>
+                <h3><?php esc_html_e('The Shift to AI Search', 'abdessalam-ai-agentic-discovery'); ?></h3>
+                <p><?php esc_html_e('Search engines are scaling architectures exclusively tailored for AI Agents. Instead of traditional human browsers navigating layouts manually, AI systems scan programmatic directories to securely execute tasks on behalf of users.', 'abdessalam-ai-agentic-discovery'); ?></p>
+                <h4><?php esc_html_e('What is ARD?', 'abdessalam-ai-agentic-discovery'); ?></h4>
+                <p><?php esc_html_e('Agentic Resource Discovery is the structured standard protocol used to open-source, discover, and index your APIs, standalone micro-tools, or site endpoints directly to automated web crawlers.', 'abdessalam-ai-agentic-discovery'); ?></p>
             </div>
             <div class="wprd-explainer-col wprd-border-left">
-                <h3>What This Plugin Does Under the Hood</h3>
+                <h3><?php esc_html_e('What This Plugin Does Under the Hood', 'abdessalam-ai-agentic-discovery'); ?></h3>
                 <ul class="wprd-feature-list">
-                    <li><strong>Generates the Manifest:</strong> Creates a structured <code>ai-catalog.json</code> endpoint schema live from your active production root folder.</li>
-                    <li><strong>Signals Crawlers:</strong> Automatically updates your site's <code>robots.txt</code> routing using clear <code>Agentic-Path</code> declarations.</li>
-                    <li><strong>Telemetry Traffic Tracker:</strong> Identifies which AI instances are requesting data from your site endpoints.</li>
+                    <li><strong><?php esc_html_e('Generates the Manifest:', 'abdessalam-ai-agentic-discovery'); ?></strong> <?php esc_html_e('Creates a structured ai-catalog.json endpoint schema live from your active production root folder.', 'abdessalam-ai-agentic-discovery'); ?></li>
+                    <li><strong><?php esc_html_e('Signals Crawlers:', 'abdessalam-ai-agentic-discovery'); ?></strong> <?php esc_html_e('Automatically updates your site robots.txt routing using clear Agentic-Path declarations.', 'abdessalam-ai-agentic-discovery'); ?></li>
+                    <li><strong><?php esc_html_e('Telemetry Traffic Tracker:', 'abdessalam-ai-agentic-discovery'); ?></strong> <?php esc_html_e('Identifies which AI instances are requesting data from your site endpoints.', 'abdessalam-ai-agentic-discovery'); ?></li>
                 </ul>
             </div>
         </div>
@@ -254,12 +296,12 @@ function wprd_render_catalog_dashboard() {
         <div class="wprd-section-card">
             <div class="wprd-telemetry-header">
                 <div>
-                    <h3>Agent Traffic & Telemetry Log</h3>
-                    <p class="wprd-field-desc" style="margin-bottom:0;">Monitors requests hitting your manifest and search API from modern automated software vectors:</p>
+                    <h3><?php esc_html_e('Agent Traffic & Telemetry Log', 'abdessalam-ai-agentic-discovery'); ?></h3>
+                    <p class="wprd-field-desc" style="margin-bottom:0;"><?php esc_html_e('Monitors requests hitting your manifest and search API from modern automated software vectors:', 'abdessalam-ai-agentic-discovery'); ?></p>
                 </div>
                 <form method="post" action="" style="margin:0;">
                     <?php wp_nonce_field('wprd_catalog_action_nonce', 'wprd_nonce'); ?>
-                    <input type="submit" name="wprd_clear_logs" class="button wprd-clear-btn" value="Clear Log Records" onclick="return confirm('Reset all tracking entries?');" />
+                    <input type="submit" name="wprd_clear_logs" class="button wprd-clear-btn" value="<?php esc_attr_e('Clear Log Records', 'abdessalam-ai-agentic-discovery'); ?>" onclick="return confirm('<?php echo esc_js(__('Reset all tracking entries?', 'abdessalam-ai-agentic-discovery')); ?>');" />
                 </form>
             </div>
 
@@ -267,11 +309,11 @@ function wprd_render_catalog_dashboard() {
                 <table class="wprd-telemetry-table">
                     <thead>
                         <tr>
-                            <th>Timestamp</th>
-                            <th>Event Classification</th>
-                            <th>Identified Agent</th>
-                            <th>Route Meta Tracker / Queries</th>
-                            <th>IP Origin</th>
+                            <th><?php esc_html_e('Timestamp', 'abdessalam-ai-agentic-discovery'); ?></th>
+                            <th><?php esc_html_e('Event Classification', 'abdessalam-ai-agentic-discovery'); ?></th>
+                            <th><?php esc_html_e('Identified Agent', 'abdessalam-ai-agentic-discovery'); ?></th>
+                            <th><?php esc_html_e('Route Meta Tracker / Queries', 'abdessalam-ai-agentic-discovery'); ?></th>
+                            <th><?php esc_html_e('IP Origin', 'abdessalam-ai-agentic-discovery'); ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -281,7 +323,7 @@ function wprd_render_catalog_dashboard() {
                                     <td class="wprd-txt-muted wprd-nowrap"><?php echo esc_html($log['time']); ?></td>
                                     <td>
                                         <span class="wprd-badge <?php echo ($log['type'] === 'API Search Execution') ? 'wprd-badge-search' : 'wprd-badge-discovery'; ?>">
-                                            <?php echo esc_html($log['type']); ?>
+                                            <?php echo esc_html($log['type'] === 'API Search Execution' ? __('API Search Execution', 'abdessalam-ai-agentic-discovery') : __('Manifest Discovery', 'abdessalam-ai-agentic-discovery')); ?>
                                         </span>
                                     </td>
                                     <td class="wprd-txt-bold"><?php echo esc_html($log['agent']); ?></td>
@@ -291,7 +333,7 @@ function wprd_render_catalog_dashboard() {
                             <?php endforeach; ?>
                         <?php else : ?>
                             <tr>
-                                <td colspan="5" class="wprd-empty-state">No agent transactions logged yet. Listening live for incoming connection hits...</td>
+                                <td colspan="5" class="wprd-empty-state"><?php esc_html_e('No agent transactions logged yet. Listening live for incoming connection hits...', 'abdessalam-ai-agentic-discovery'); ?></td>
                             </tr>
                         <?php endif; ?>
                     </tbody>
@@ -303,57 +345,57 @@ function wprd_render_catalog_dashboard() {
             <?php wp_nonce_field('wprd_catalog_action_nonce', 'wprd_nonce'); ?>
 
             <div class="wprd-section-card">
-                <h3>Test Active Endpoints</h3>
-                <p class="wprd-field-desc">Ensure your caching or proxy definitions do not block programmatic access to these critical files:</p>
+                <h3><?php esc_html_e('Test Active Endpoints', 'abdessalam-ai-agentic-discovery'); ?></h3>
+                <p class="wprd-field-desc"><?php esc_html_e('Ensure your caching or proxy definitions do not block programmatic access to these critical files:', 'abdessalam-ai-agentic-discovery'); ?></p>
                 <div class="wprd-link-group">
-                    <p><strong>Catalog Manifest Destination:</strong> <a href="<?php echo esc_url($manifest_link); ?>" target="_blank"><?php echo esc_html($manifest_link); ?></a></p>
-                    <p><strong>System Robots Indexing:</strong> <a href="<?php echo esc_url($robots_link); ?>" target="_blank"><?php echo esc_html($robots_link); ?></a></p>
+                    <p><strong><?php esc_html_e('Catalog Manifest Destination:', 'abdessalam-ai-agentic-discovery'); ?></strong> <a href="<?php echo esc_url($manifest_link); ?>" target="_blank"><?php echo esc_html($manifest_link); ?></a></p>
+                    <p><strong><?php esc_html_e('System Robots Indexing:', 'abdessalam-ai-agentic-discovery'); ?></strong> <a href="<?php echo esc_url($robots_link); ?>" target="_blank"><?php echo esc_html($robots_link); ?></a></p>
                 </div>
             </div>
 
             <div class="wprd-section-card">
-                <h3>Organization / Authority Name</h3>
-                <input type="text" name="wprd_organization_name" class="wprd-full-input" value="<?php echo esc_attr($current_org); ?>" placeholder="Example: Amazing Media Corporate Network" required />
+                <h3><?php esc_html_e('Organization / Authority Name', 'abdessalam-ai-agentic-discovery'); ?></h3>
+                <input type="text" name="wprd_organization_name" class="wprd-full-input" value="<?php echo esc_attr($current_org); ?>" placeholder="<?php esc_attr_e('Example: Amazing Media Corporate Network', 'abdessalam-ai-agentic-discovery'); ?>" required />
             </div>
 
             <div class="wprd-section-card">
-                <h3>Exposed Capabilities & AI Tools</h3>
-                <p class="wprd-field-desc">The system has pre-populated your default site search API tool below. You can modify these values or append custom micro-service parameters as needed:</p>
+                <h3><?php esc_html_e('Exposed Capabilities & AI Tools', 'abdessalam-ai-agentic-discovery'); ?></h3>
+                <p class="wprd-field-desc"><?php esc_html_e('The system has pre-populated your default site search API tool below. You can modify these values or append custom micro-service parameters as needed:', 'abdessalam-ai-agentic-discovery'); ?></p>
                 
                 <div id="wprd_repeater_container">
                     <?php foreach ($current_caps as $index => $cap) : ?>
-                        <div class="wprd-repeater-row" data-index="<?php echo $index; ?>">
+                        <div class="wprd-repeater-row" data-index="<?php echo esc_attr(absint($index)); ?>">
                             <div class="wprd-row-header">
-                                <h4>Capability Specification Node</h4>
-                                <button type="button" class="wprd-remove-btn" onclick="wprdRemoveRow(this)">Remove</button>
+                                <h4><?php esc_html_e('Capability Specification Node', 'abdessalam-ai-agentic-discovery'); ?></h4>
+                                <button type="button" class="wprd-remove-btn" onclick="wprdRemoveRow(this)"><?php esc_html_e('Remove', 'abdessalam-ai-agentic-discovery'); ?></button>
                             </div>
                             <div class="wprd-row-body">
                                 <div class="wprd-input-block">
-                                    <label>Tool/Service Name</label>
-                                    <input type="text" name="wprd_caps[<?php echo $index; ?>][name]" value="<?php echo esc_attr($cap['name']); ?>" required />
+                                    <label><?php esc_html_e('Tool/Service Name', 'abdessalam-ai-agentic-discovery'); ?></label>
+                                    <input type="text" name="wprd_caps[<?php echo esc_attr(absint($index)); ?>][name]" value="<?php echo esc_attr($cap['name']); ?>" required />
                                 </div>
                                 <div class="wprd-input-block">
-                                    <label>Unique Resource URN</label>
-                                    <input type="text" name="wprd_caps[<?php echo $index; ?>][urn]" value="<?php echo esc_attr($cap['urn']); ?>" required />
+                                    <label><?php esc_html_e('Unique Resource URN', 'abdessalam-ai-agentic-discovery'); ?></label>
+                                    <input type="text" name="wprd_caps[<?php echo esc_attr(absint($index)); ?>][urn]" value="<?php echo esc_attr($cap['urn']); ?>" required />
                                 </div>
                                 <div class="wprd-input-block">
-                                    <label>Capability Description</label>
-                                    <textarea name="wprd_caps[<?php echo $index; ?>][description]" rows="3" required><?php echo esc_textarea($cap['description']); ?></textarea>
+                                    <label><?php esc_html_e('Capability Description', 'abdessalam-ai-agentic-discovery'); ?></label>
+                                    <textarea name="wprd_caps[<?php echo esc_attr(absint($index)); ?>][description]" rows="3" required><?php echo esc_textarea($cap['description']); ?></textarea>
                                 </div>
                                 <div class="wprd-input-block">
-                                    <label>Representative Queries (One phrase per line)</label>
-                                    <textarea name="wprd_caps[<?php echo $index; ?>][queries]" rows="4" required><?php echo esc_textarea($cap['queries']); ?></textarea>
+                                    <label><?php esc_html_e('Representative Queries (One phrase per line)', 'abdessalam-ai-agentic-discovery'); ?></label>
+                                    <textarea name="wprd_caps[<?php echo esc_attr(absint($index)); ?>][queries]" rows="4" required><?php echo esc_textarea($cap['queries']); ?></textarea>
                                 </div>
                             </div>
                         </div>
                     <?php endforeach; ?>
                 </div>
 
-                <button type="button" class="wprd-add-btn" onclick="wprdAddRow()">+ Add Additional Tool / Capability</button>
+                <button type="button" class="wprd-add-btn" onclick="wprdAddRow()"><?php esc_html_e('+ Add Additional Tool / Capability', 'abdessalam-ai-agentic-discovery'); ?></button>
             </div>
 
             <div class="wprd-submit-container">
-                <input type="submit" name="wprd_save_catalog" class="button button-primary button-large wprd-save-button" value="Save Agentic Catalog" />
+                <input type="submit" name="wprd_save_catalog" class="button button-primary button-large wprd-save-button" value="<?php esc_attr_e('Save Agentic Catalog', 'abdessalam-ai-agentic-discovery'); ?>" />
             </div>
         </form>
     </div>
@@ -431,24 +473,24 @@ function wprd_render_catalog_dashboard() {
             const rowHTML = `
                 <div class="wprd-repeater-row" data-index="${newIndex}">
                     <div class="wprd-row-header">
-                        <h4>Capability Specification Node</h4>
-                        <button type="button" class="wprd-remove-btn" onclick="wprdRemoveRow(this)">Remove</button>
+                        <h4><?php echo esc_html__('Capability Specification Node', 'abdessalam-ai-agentic-discovery'); ?></h4>
+                        <button type="button" class="wprd-remove-btn" onclick="wprdRemoveRow(this)"><?php echo esc_html__('Remove', 'abdessalam-ai-agentic-discovery'); ?></button>
                     </div>
                     <div class="wprd-row-body">
                         <div class="wprd-input-block">
-                            <label>Tool/Service Name</label>
+                            <label><?php echo esc_html__('Tool/Service Name', 'abdessalam-ai-agentic-discovery'); ?></label>
                             <input type="text" name="wprd_caps[${newIndex}][name]" value="" required />
                         </div>
                         <div class="wprd-input-block">
-                            <label>Unique Resource URN</label>
+                            <label><?php echo esc_html__('Unique Resource URN', 'abdessalam-ai-agentic-discovery'); ?></label>
                             <input type="text" name="wprd_caps[${newIndex}][urn]" value="" required />
                         </div>
                         <div class="wprd-input-block">
-                            <label>Capability Description</label>
+                            <label><?php echo esc_html__('Capability Description', 'abdessalam-ai-agentic-discovery'); ?></label>
                             <textarea name="wprd_caps[${newIndex}][description]" rows="3" required></textarea>
                         </div>
                         <div class="wprd-input-block">
-                            <label>Representative Queries (One phrase per line)</label>
+                            <label><?php echo esc_html__('Representative Queries (One phrase per line)', 'abdessalam-ai-agentic-discovery'); ?></label>
                             <textarea name="wprd_caps[${newIndex}][queries]" rows="4" required></textarea>
                         </div>
                     </div>

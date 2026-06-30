@@ -1,0 +1,269 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the WP Agentic Resource Discovery package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Agentic Resource Discovery 2.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/abdessalamalaoui/WP-Agentic-"
+"Resource-Discovery/issues\n"
+"POT-Creation-Date: 2026-06-30 10:01-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:48
+msgid "Site Content Search API"
+msgstr ""
+
+#. translators: %s: Search endpoint URL.
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:52
+#, php-format
+msgid ""
+"Executes a keyword search across the website content database. The AI "
+"routing layer must replace the {search_term} placeholder with properly URL-"
+"encoded keywords. Endpoint: %s?query={search_term} (Example routing output "
+"for poultry queries: query=low-carb+dinner+chicken)"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:58
+msgid "Search the site for specific topics."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:59
+msgid "Find articles about a specific keyword."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:60
+msgid "Do you have any content regarding this topic?"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:61
+msgid "Find a low-carb dinner recipe with chicken from the site."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:72
+msgid "Unknown User-Agent"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:75
+msgid "Unknown AI / Custom Script"
+msgstr ""
+
+#. translators: %s: Search query.
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:134
+#, php-format
+msgid "Query: %s"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:139
+msgid "Ping/No Query"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:151
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:152
+msgid "Agentic Catalog"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:255
+msgid "Agentic Resource Manifest written and compiled successfully."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:261
+msgid "Agentic telemetry database cleared successfully."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:274
+msgid "Agentic Resource Discovery (ARD)"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:275
+msgid "Telemetry Online"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:280
+msgid "The Shift to AI Search"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:281
+msgid ""
+"Search engines are scaling architectures exclusively tailored for AI Agents. "
+"Instead of traditional human browsers navigating layouts manually, AI "
+"systems scan programmatic directories to securely execute tasks on behalf of "
+"users."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:282
+msgid "What is ARD?"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:283
+msgid ""
+"Agentic Resource Discovery is the structured standard protocol used to open-"
+"source, discover, and index your APIs, standalone micro-tools, or site "
+"endpoints directly to automated web crawlers."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:286
+msgid "What This Plugin Does Under the Hood"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:288
+msgid "Generates the Manifest:"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:288
+msgid ""
+"Creates a structured ai-catalog.json endpoint schema live from your active "
+"production root folder."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:289
+msgid "Signals Crawlers:"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:289
+msgid ""
+"Automatically updates your site robots.txt routing using clear Agentic-Path "
+"declarations."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:290
+msgid "Telemetry Traffic Tracker:"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:290
+msgid ""
+"Identifies which AI instances are requesting data from your site endpoints."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:299
+msgid "Agent Traffic & Telemetry Log"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:300
+msgid ""
+"Monitors requests hitting your manifest and search API from modern automated "
+"software vectors:"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:304
+msgid "Clear Log Records"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:304
+msgid "Reset all tracking entries?"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:312
+msgid "Timestamp"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:313
+msgid "Event Classification"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:314
+msgid "Identified Agent"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:315
+msgid "Route Meta Tracker / Queries"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:316
+msgid "IP Origin"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:326
+msgid "API Search Execution"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:326
+msgid "Manifest Discovery"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:336
+msgid ""
+"No agent transactions logged yet. Listening live for incoming connection "
+"hits..."
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:348
+msgid "Test Active Endpoints"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:349
+msgid ""
+"Ensure your caching or proxy definitions do not block programmatic access to "
+"these critical files:"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:351
+msgid "Catalog Manifest Destination:"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:352
+msgid "System Robots Indexing:"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:357
+msgid "Organization / Authority Name"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:358
+msgid "Example: Amazing Media Corporate Network"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:362
+msgid "Exposed Capabilities & AI Tools"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:363
+msgid ""
+"The system has pre-populated your default site search API tool below. You "
+"can modify these values or append custom micro-service parameters as needed:"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:369
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:476
+msgid "Capability Specification Node"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:370
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:477
+msgid "Remove"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:374
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:481
+msgid "Tool/Service Name"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:378
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:485
+msgid "Unique Resource URN"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:382
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:489
+msgid "Capability Description"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:386
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:493
+msgid "Representative Queries (One phrase per line)"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:394
+msgid "+ Add Additional Tool / Capability"
+msgstr ""
+
+#: abdessalam-ai-agentic-discovery/abdessalam-ai-agentic-discovery.php:398
+msgid "Save Agentic Catalog"
+msgstr ""

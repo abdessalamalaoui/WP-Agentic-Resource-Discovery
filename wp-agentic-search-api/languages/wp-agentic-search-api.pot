@@ -1,0 +1,211 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the WP Agentic Search API package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Agentic Search API 1.5.2\n"
+"Report-Msgid-Bugs-To: https://github.com/abdessalamalaoui/WP-Agentic-"
+"Resource-Discovery/issues\n"
+"POT-Creation-Date: 2026-06-30 10:04-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:38
+#: wp-agentic-search-api/wp-agentic-search-api.php:39
+msgid "Search API (ARD)"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:143
+msgid "Configuration successfully updated."
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:147
+msgid "WP Agentic Search API"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:148
+msgid ""
+"Bridge the gap between natural language requests and your native WordPress "
+"database layer."
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:154
+msgid "Endpoint Indexing Targets"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:157
+msgid ""
+"Select the post types accessible to external AI Agents through the API "
+"gateway:"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:169
+msgid "Save Indexing Scheme"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:174
+msgid "Test Endpoint Sandbox Execution"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:183
+msgid "Your Live Ready-to-Paste Configuration"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:184
+msgid ""
+"Copy these generated string values into your main Agentic Catalog instance "
+"to register the utility."
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:189
+msgid "Tool/Service Name"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:191
+msgid "Site Content Search API"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:192
+#: wp-agentic-search-api/wp-agentic-search-api.php:200
+#: wp-agentic-search-api/wp-agentic-search-api.php:213
+#: wp-agentic-search-api/wp-agentic-search-api.php:229
+msgid "Copy"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:197
+msgid "Unique Resource URN"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:205
+msgid "Capability Description"
+msgstr ""
+
+#. translators: %s: Search endpoint URL.
+#: wp-agentic-search-api/wp-agentic-search-api.php:210
+#, php-format
+msgid ""
+"Executes a keyword search across the website content database. The AI "
+"routing layer must replace the {search_term} placeholder with properly URL-"
+"encoded keywords. Endpoint: %s?query={search_term} (Example routing output "
+"for poultry queries: query=low-carb+dinner+chicken)"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:218
+msgid "Representative Queries"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:223
+msgid "Search the site for specific topics."
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:224
+msgid "Find articles about a specific keyword."
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:225
+msgid "Do you have any content regarding this topic?"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:226
+msgid "Find a low-carb dinner recipe with chicken from the site."
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:236
+msgid "AI Runtime Execution Flow & Helper Tutorial"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:237
+msgid ""
+"Understand how an external AI Agent interacts with your configuration data "
+"to discover, translate, and invoke this tool automatically."
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:244
+msgid "The Human Conversation (Natural Input)"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:245
+msgid ""
+"A client visits an AI interface or an agent network and submits a dynamic "
+"question without knowing your API setup:"
+msgstr ""
+
+#. translators: %s: Site domain.
+#: wp-agentic-search-api/wp-agentic-search-api.php:250
+#, php-format
+msgid ""
+"\"Hey, can you check if there are any good low-carb dinner recipes with "
+"chicken on %s?\""
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:261
+msgid "Intent Alignment & Discovery Matrix"
+msgstr ""
+
+#. translators: %s: Generated resource URN.
+#: wp-agentic-search-api/wp-agentic-search-api.php:264
+#, php-format
+msgid ""
+"The AI reviews its loaded ai-catalog.json manifest matrix. It matches the "
+"semantic intent of the request against the Representative Queries and "
+"Capability Description fields you saved above. It identifies a clear lookup "
+"path: %s."
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:273
+msgid "Parameter Extraction & Dynamic Slot Injection"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:274
+msgid ""
+"The AI parses the prompt, extracts the core search terms, encodes them into "
+"clean URL characters, and inserts them into the {search_term} token "
+"placeholder:"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:284
+msgid "Core Server Engine DB Processing"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:285
+msgid ""
+"The plugin catches this sanitized request through the registered endpoint "
+"and returns compact contextual records:"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:289
+msgid "Healthy 20-Minute Low-Carb Chicken Dinner"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:291
+msgid ""
+"An easy-to-make, high-protein keto dish perfect for busy weeknights. Uses "
+"minimal ingredients..."
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:300
+msgid "Native Contextual Synthesis"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:301
+msgid ""
+"The AI reads the compact JSON array, turns the records into human prose, and "
+"returns helpful links to the user:"
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:303
+msgid ""
+"\"Yes, I found an excellent option. Take a look at Healthy 20-Minute Low-"
+"Carb Chicken Dinner.\""
+msgstr ""
+
+#: wp-agentic-search-api/wp-agentic-search-api.php:369
+msgid "Copied"
+msgstr ""
